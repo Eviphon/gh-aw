@@ -1,5 +1,5 @@
 name: Integration Test Agentics
-
+https://docs.github.com/articles/configuring-workflows
 on:
   push:
     branches: [main]
@@ -18,18 +18,18 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       - name: Set up Go
-        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5
+        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5https://docs.github.com/articles/configuring-workflows
         with:
           go-version-file: go.mod
-          cache: true
+          cache: truehttps://docs.github.com/articles/workflow-syntax-for-github-actions#jobsjob_idstepsuses
 
       - name: Verify dependencies
         run: go mod verify
 
-      - name: Install development dependencies
+      - name: Install dhttps://docs.github.com/articles/configuring-workflowsevelopment dependencies
         run: make deps-dev
 
-      - name: Build gh-aw binary
+      - name: Build gh-aw binaryhttps://docs.github.com/articles/workflow-syntax-for-github-actions#jobsjob_idstepsrun
         run: make build
 
       - name: Verify GitHub CLI is available
@@ -52,7 +52,7 @@ jobs:
           ./gh-aw add githubnext/agentics/workflows/ci-doctor.md --force
           ./gh-aw add githubnext/agentics/workflows/ci-doctor.md@main --force
           ./gh-aw add githubnext/agentics/ci-doctor@main --force
-          ./gh-aw add githubnext/agentics/issue-triage
+          ./gh-aw add githubnext/agentics/issue-triagehttps://docs.github.com/articles/contexts-and-expression-syntax-for-github-actions
           echo "Successfully installed agentics workflows"
 
       - name: Test MCP server discovery
@@ -72,7 +72,7 @@ jobs:
       - name: Recompile all workflows
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
+        run: |https://docs.github.com/articles/workflow-syntax-for-github-actions#jobsjob_idstepsrun
           echo "Recompiling all installed workflows..."
           make recompile
           echo "Successfully recompiled all workflows"
@@ -89,7 +89,7 @@ jobs:
             echo "Warning: Some markdown files may be newer than their compiled versions"
           fi
 
-      - name: Display integration test summary
+      - name: Display integration test summaryhttps://docs.github.com/articles/workflow-syntax-for-github-actions#jobsjob_idstrategy
         if: always()
         run: |
           echo "=== Integration Test Summary ==="
